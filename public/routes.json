@@ -3,6 +3,9 @@
     "/",
     "/auth",
     "/admin",
-    "/privacy"
+    "/privacy",
+    "/about",
+    "/faq",
+    "/careers"
   ]
 }

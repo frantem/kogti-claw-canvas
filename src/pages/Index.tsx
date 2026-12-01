@@ -18,7 +18,7 @@ const Index = () => {
 
   const seoData = useMemo(() => ({
     title: settings?.seo_title || 'KOGTI — Маникюр и педикюр в Витебске',
-    description: settings?.seo_description || 'Студия KOGTI в центре Витебска: маникюр, педикюр, наращивание ногтей, гель-лак, nail-арт. ул. Ленина 26.',
+    description: settings?.seo_description || 'Студия KOGTI в центре Витебска: маникюр, педикюр, наращивание ногтей, гель-лак, nail-арт. ул. Янки Купалы 2.',
     keywords: settings?.seo_keywords || 'маникюр Витебск, педикюр Витебск, наращивание ногтей Витебск, салон красоты Витебск, гель-лак Витебск, ногтевая студия Витебск',
     ogImage: settings?.og_image_url || 'https://kogtistudio.by/og-image.jpg',
     favicon: settings?.favicon_url || '/favicon.svg',
@@ -36,8 +36,8 @@ const Index = () => {
         <meta name="author" content="KOGTI Beauty Studio" />
         <meta name="geo.region" content="BY-VI" />
         <meta name="geo.placename" content="Витебск" />
-        <meta name="geo.position" content="55.1904;30.2049" />
-        <meta name="ICBM" content="55.1904, 30.2049" />
+        <meta name="geo.position" content="55.1971;30.2063" />
+        <meta name="ICBM" content="55.1971, 30.2063" />
         
         {/* Canonical URL */}
         <link rel="canonical" href="https://kogtistudio.by/" />
@@ -81,16 +81,16 @@ const Index = () => {
             "logo": "https://kogtistudio.by/favicon-192x192.png",
             "address": {
               "@type": "PostalAddress",
-              "streetAddress": "ул. Ленина, 26, БЦ СИТИ, 3 этаж, офис 314",
+              "streetAddress": "ул. Янки Купалы, 2, 1 этаж",
               "addressLocality": "Витебск",
               "addressRegion": "Витебская область",
-              "postalCode": "210026",
+              "postalCode": "210005",
               "addressCountry": "BY"
             },
             "geo": {
               "@type": "GeoCoordinates",
-              "latitude": "55.1904",
-              "longitude": "30.2049"
+              "latitude": "55.1971",
+              "longitude": "30.2063"
             },
             "url": "https://kogtistudio.by/",
             "telephone": "+375336582639",
@@ -148,7 +148,7 @@ const Index = () => {
             "@context": "https://schema.org",
             "@type": "FAQPage",
             "mainEntity": [
-              { "@type": "Question", "name": "Где находится салон красоты KOGTI в Витебске?", "acceptedAnswer": { "@type": "Answer", "text": "ул. Ленина, 26, БЦ СИТИ (вход в Сбербанк), 3 этаж, офис 314, Витебск." } },
+              { "@type": "Question", "name": "Где находится салон красоты KOGTI в Витебске?", "acceptedAnswer": { "@type": "Answer", "text": "Витебск, ул. Янки Купалы 2. 1 этаж, вход через железную дверь, за ней тамбур — студия сразу слева." } },
               { "@type": "Question", "name": "Сколько стоит маникюр в Витебске в вашем салоне?", "acceptedAnswer": { "@type": "Answer", "text": "Стоимость зависит от мастера и услуги. Коррекция ногтей гелем от 50 BYN." } },
               { "@type": "Question", "name": "Какие материалы вы используете для маникюра и педикюра?", "acceptedAnswer": { "@type": "Answer", "text": "Профессиональные гель-лаки, безопасные средства для кутикулы и современное стерилизационное оборудование." } },
               { "@type": "Question", "name": "Как записаться на маникюр в Витебске?", "acceptedAnswer": { "@type": "Answer", "text": "Через виджет онлайн-записи на сайте, по телефону или в соцсетях." } },

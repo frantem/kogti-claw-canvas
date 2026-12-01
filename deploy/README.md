@@ -197,33 +197,57 @@ If you encounter issues:
 3. Test with curl commands provided above
 4. Clear browser cache completely
 
-## Fix: Корректный возврат HTTP 404 (для Яндекс.Вебмастера)
+## Обновление сервера: исправление ошибок Google Search Console и Яндекс.Вебмастера
 
-Если Яндекс.Вебмастер сообщает, что сайт некорректно возвращает 404, значит на сервере действует упрощённая SPA-конфигурация nginx, которая отдаёт `index.html` (со статусом 200) на любой путь. Нужно обновить конфиг до версии с белым списком маршрутов:
+Зачем: раньше любой адрес сайта отдавал одну и ту же страницу с пометкой «оригинал — главная», поэтому Google считал `/about`, `/faq`, `/careers` копиями главной, а несуществующие адреса отвечали «200 OK». Теперь при сборке для каждой страницы создаётся свой файл (`dist/about/index.html` и т. д.), а новый конфиг nginx отдаёт каждой странице её файл, убирает дубли (www, слэш на конце, `index.html`) и возвращает настоящий 404.
+
+Выполните команды на сервере по порядку:
 
 ```bash
-# 1. Скопировать обновлённый конфиг из репозитория
+# 1. Сохранить текущие настройки (на случай отката)
+sudo cp /etc/nginx/sites-available/kogti /etc/nginx/sites-available/kogti.backup
+
+# 2. Получить новую версию сайта и собрать её
 cd /var/www/kogti
 sudo git pull origin main
+sudo npm ci
+sudo npm run build
+
+# 3. Убедиться, что у страниц появились свои файлы
+ls dist/about/index.html dist/faq/index.html dist/careers/index.html dist/privacy/index.html
+
+# 4. Поставить новые настройки nginx и проверить их
 sudo cp deploy/nginx.example.conf /etc/nginx/sites-available/kogti
-
-# 2. Проверить и применить
 sudo nginx -t
+
+# 5. Применять ТОЛЬКО если шаг 4 ответил "test is successful"
 sudo systemctl reload nginx
-
-# 3. Убедиться, что несуществующие пути возвращают 404
-curl -I https://kogtistudio.by/non-existent-page-test
-# Ожидаемый ответ: HTTP/2 404
-
-# 4. А существующие маршруты — 200
-curl -I https://kogtistudio.by/
-curl -I https://kogtistudio.by/privacy
-# Ожидаемый ответ: HTTP/2 200
 ```
 
-Валидные маршруты (отдают 200): `/`, `/auth`, `/admin`, `/privacy`. Все остальные пути возвращают 404 со страницей `public/404.html`.
+Если `sudo nginx -t` показал ошибку — верните прежние настройки и ничего не перезагружайте:
 
-После исправления — в Яндекс.Вебмастере нажать «Проверить» в разделе с предупреждением.
+```bash
+sudo cp /etc/nginx/sites-available/kogti.backup /etc/nginx/sites-available/kogti
+```
+
+Предупреждение `the "listen ... http2" directive is deprecated` ошибкой не является.
+
+Проверка после применения:
+
+```bash
+curl -sI https://kogtistudio.by/about | head -1               # HTTP/2 200
+curl -s  https://kogtistudio.by/about | grep canonical        # href="https://kogtistudio.by/about"
+curl -sI https://kogtistudio.by/net-takoy-stranicy | head -1  # HTTP/2 404
+curl -sI https://www.kogtistudio.by/faq | grep -i location    # https://kogtistudio.by/faq
+curl -sI https://kogtistudio.by/about/ | grep -i location     # https://kogtistudio.by/about
+curl -sI https://kogtistudio.by/index.html | grep -i location # https://kogtistudio.by/
+```
+
+Страницы сайта: `/`, `/about`, `/faq`, `/careers`, `/privacy` (индексируются), `/auth` и `/admin` (открываются, но закрыты от поисковиков). Все остальные адреса отвечают 404 страницей `public/404.html`. При добавлении новой страницы допишите её в `src/lib/seoPages.ts`, `public/sitemap.xml` и в список страниц в `deploy/nginx.example.conf`.
+
+После этого:
+- Google Search Console → «Индексирование страниц» → открыть каждую причину («Вариант страницы с тегом canonical», «Страница является копией…») → «Проверить исправление»; затем «Файлы Sitemap» → отправить `https://kogtistudio.by/sitemap.xml` заново.
+- Яндекс.Вебмастер → в предупреждении про код 404 нажать «Проверить».
 
 ## Quick fix: White screen (MIME type) after deploy
 

@@ -28,9 +28,9 @@ const LocationSection = () => {
           <div className="text-center">
             <div className="text-lg text-gray-800 leading-relaxed space-y-3">
               <h3 className="font-semibold text-xl mb-4">Адрес салона красоты KOGTI в Витебске:</h3>
-              <p className="font-semibold">г. Витебск, ул. Ленина, 26</p>
-              <p>БЦ СИТИ (вход в Сбербанк)</p>
-              <p>3 этаж, направо, офис 314</p>
+              <p className="font-semibold">Витебск, ул. Янки Купалы 2</p>
+              <p>1 этаж, вход через железную дверь</p>
+              <p>За дверью тамбур — мы сразу слева</p>
               <div className="mt-6 p-4 bg-gray-50 rounded-lg">
                 <p className="text-sm text-gray-600">
                   <strong>Как добраться:</strong> Наша студия красоты находится в самом центре Витебска, 

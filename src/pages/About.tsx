@@ -1,24 +1,24 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Helmet } from "react-helmet";
+import { SEO_PAGES, pageUrl } from "@/lib/seoPages";
 import { Card } from "@/components/ui/card";
 import MobileMenu from "@/components/MobileMenu";
+
+const seo = SEO_PAGES.about;
 
 const About = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>О студии красоты KOGTI в Витебске — маникюр и педикюр</title>
-        <meta
-          name="description"
-          content="KOGTI Beauty Studio — ведущая студия красоты в центре Витебска. Профессиональные мастера маникюра, педикюра и наращивания ногтей. ул. Ленина 26."
-        />
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
         <meta name="keywords" content="студия красоты Витебск, салон маникюра Витебск, KOGTI Витебск, ногтевая студия центр Витебска" />
-        <link rel="canonical" href="https://kogtistudio.by/about" />
+        <link rel="canonical" href={pageUrl(seo)} />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="О студии красоты KOGTI в Витебске" />
-        <meta property="og:description" content="Ведущая студия маникюра и педикюра в центре Витебска. Опытные мастера, качественные материалы." />
-        <meta property="og:url" content="https://kogtistudio.by/about" />
+        <meta property="og:title" content={seo.ogTitle} />
+        <meta property="og:description" content={seo.ogDescription} />
+        <meta property="og:url" content={pageUrl(seo)} />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://kogtistudio.by/og-image.jpg" />
         <script type="application/ld+json">
@@ -34,7 +34,7 @@ const About = () => {
               "name": "KOGTI Beauty Studio",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "ул. Ленина, 26, БЦ СИТИ, 3 этаж, офис 314",
+                "streetAddress": "ул. Янки Купалы, 2, 1 этаж",
                 "addressLocality": "Витебск",
                 "addressCountry": "BY"
               }
@@ -84,7 +84,7 @@ const About = () => {
                 <p>
                   <strong>KOGTI Beauty Studio</strong> — ведущая студия красоты в Витебске,
                   специализирующаяся на профессиональном маникюре и педикюре. Мы находимся в
-                  самом центре города по адресу ул. Ленина, 26 (БЦ СИТИ, 3 этаж, офис 314).
+                  самом центре города по адресу ул. Янки Купалы 2 (1 этаж, вход через железную дверь, студия сразу слева).
                 </p>
                 <p>
                   Наши мастера имеют многолетний опыт и регулярно повышают квалификацию, изучая
@@ -107,7 +107,7 @@ const About = () => {
                 <Card className="p-4 bg-card/50 backdrop-blur-sm border border-border/50">
                   <h3 className="font-semibold text-foreground mb-2">Центр Витебска</h3>
                   <p className="text-sm text-muted-foreground">
-                    Удобное расположение в БЦ СИТИ на ул. Ленина
+                    Удобное расположение на ул. Янки Купалы 2, 1 этаж
                   </p>
                 </Card>
                 <Card className="p-4 bg-card/50 backdrop-blur-sm border border-border/50">

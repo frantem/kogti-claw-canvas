@@ -1,18 +1,21 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Helmet } from "react-helmet";
+import { SEO_PAGES, pageUrl } from "@/lib/seoPages";
+
+const seo = SEO_PAGES.privacy;
 
 const Privacy = () => {
   return (
     <div className="min-h-screen bg-[hsl(var(--tropical-dark))] text-[hsl(var(--tropical-cream))]">
       <Helmet>
-        <title>Политика конфиденциальности | KOGTI</title>
-        <meta name="description" content="Политика конфиденциальности студии KOGTI: обработка персональных данных, переписка в Instagram, сроки хранения и удаление данных в соответствии с Законом РБ №99-З." />
-        <link rel="canonical" href="https://kogtistudio.by/privacy" />
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
+        <link rel="canonical" href={pageUrl(seo)} />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Политика конфиденциальности | KOGTI" />
-        <meta property="og:description" content="Как студия KOGTI обрабатывает и защищает персональные данные пользователей, включая переписку в Instagram." />
-        <meta property="og:url" content="https://kogtistudio.by/privacy" />
+        <meta property="og:title" content={seo.ogTitle} />
+        <meta property="og:description" content={seo.ogDescription} />
+        <meta property="og:url" content={pageUrl(seo)} />
         <meta property="og:type" content="article" />
       </Helmet>
       <div className="container mx-auto px-6 py-12 max-w-3xl">
@@ -44,8 +47,8 @@ const Privacy = () => {
               <strong>ИП Котович Ольга Александровна</strong> (УНП 391863210), далее — «Оператор».
             </p>
             <p className="mt-2">
-              Оператор — ногтевая студия KOGTI, город Витебск, ул. Ленина, 26, БЦ СИТИ,
-              3 этаж, кабинет 314.
+              Оператор — ногтевая студия KOGTI, город Витебск, ул. Янки Купалы 2,
+              1 этаж.
             </p>
             <p className="mt-2">
               Политика разработана в соответствии с{" "}

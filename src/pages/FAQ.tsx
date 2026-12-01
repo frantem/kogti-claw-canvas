@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { Helmet } from "react-helmet";
+import { SEO_PAGES, pageUrl } from "@/lib/seoPages";
 import {
   Accordion,
   AccordionContent,
@@ -9,11 +10,13 @@ import {
 } from "@/components/ui/accordion";
 import MobileMenu from "@/components/MobileMenu";
 
+const seo = SEO_PAGES.faq;
+
 const faqData = [
   {
     question: "Где находится салон красоты KOGTI в Витебске?",
     answer:
-      "Наша студия красоты расположена в центре Витебска по адресу: ул. Ленина, 26, БЦ СИТИ (вход в Сбербанк), 3 этаж, офис 314. Очень удобное расположение с хорошей транспортной доступностью.",
+      "Наша студия красоты расположена в центре Витебска по адресу: ул. Янки Купалы 2. Мы на 1 этаже: вход через железную дверь, за ней тамбур — студия сразу слева. Очень удобное расположение с хорошей транспортной доступностью.",
   },
   {
     question: "Сколько стоит маникюр в Витебске в вашем салоне?",
@@ -56,17 +59,14 @@ const FAQ = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Частые вопросы о маникюре в Витебске — KOGTI</title>
-        <meta
-          name="description"
-          content="Ответы на популярные вопросы о маникюре, педикюре и наращивании ногтей в студии KOGTI в Витебске. Цены, материалы, запись, адрес."
-        />
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
         <meta name="keywords" content="маникюр Витебск вопросы, цена маникюра Витебск, запись на маникюр Витебск, KOGTI FAQ" />
-        <link rel="canonical" href="https://kogtistudio.by/faq" />
+        <link rel="canonical" href={pageUrl(seo)} />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Частые вопросы о маникюре в Витебске — KOGTI" />
-        <meta property="og:description" content="Цены, материалы, запись, адрес — отвечаем на популярные вопросы о наших услугах." />
-        <meta property="og:url" content="https://kogtistudio.by/faq" />
+        <meta property="og:title" content={seo.ogTitle} />
+        <meta property="og:description" content={seo.ogDescription} />
+        <meta property="og:url" content={pageUrl(seo)} />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://kogtistudio.by/og-image.jpg" />
         <script type="application/ld+json">

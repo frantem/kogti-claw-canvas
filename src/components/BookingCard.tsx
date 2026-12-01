@@ -45,7 +45,7 @@ const BookingCard = () => {
             <div className="w-24 h-36 rounded-[4rem] border-2 border-white shadow-md overflow-hidden relative">
               <LazyImage src={bookingData.serviceImage} alt="Маникюр в студии KOGTI" wrapperClassName="w-full h-full" imgClassName="w-full h-full object-cover" />
               <div className="absolute inset-0 bg-black/30 rounded-[4rem] flex items-center justify-center">
-                <span className="text-white text-xs font-bold">Ленина 26</span>
+                <span className="text-white text-xs font-bold text-center leading-tight px-1">Янки Купалы 2</span>
               </div>
             </div>
           </div>

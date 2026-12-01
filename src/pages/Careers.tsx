@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft, Phone, Check } from "lucide-react";
 import { Helmet } from "react-helmet";
+import { SEO_PAGES, pageUrl } from "@/lib/seoPages";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import MobileMenu from "@/components/MobileMenu";
@@ -8,6 +9,8 @@ import LazyImage from "@/components/LazyImage";
 import team1 from "@/assets/careers/team-1.webp";
 import team2 from "@/assets/careers/team-2.webp";
 import team3 from "@/assets/careers/team-3.webp";
+
+const seo = SEO_PAGES.careers;
 
 const PHONE = "+375336582639";
 const PHONE_DISPLAY = "+375 (33) 658-26-39";
@@ -29,23 +32,17 @@ const Careers = () => {
   return (
     <div className="min-h-screen bg-background">
       <Helmet>
-        <title>Работа мастером маникюра в Витебске — вакансии в студии KOGTI</title>
-        <meta
-          name="description"
-          content="Вакансия мастера маникюра в Витебске. Студия красоты KOGTI приглашает в команду: процент до 45%, обучение, центр города (ул. Ленина 26)."
-        />
+        <title>{seo.title}</title>
+        <meta name="description" content={seo.description} />
         <meta
           name="keywords"
           content="работа мастером маникюра Витебск, вакансия мастера маникюра Витебск, требуется мастер маникюра Витебск, работа в салоне красоты Витебск, ищу мастера маникюра Витебск, работа nail-мастером Витебск"
         />
-        <link rel="canonical" href="https://kogtistudio.by/careers" />
+        <link rel="canonical" href={pageUrl(seo)} />
         <meta name="robots" content="index, follow" />
-        <meta property="og:title" content="Работа мастером маникюра в Витебске — KOGTI" />
-        <meta
-          property="og:description"
-          content="Вакансия мастера маникюра в студии KOGTI в центре Витебска. Процент до 45%, дружный коллектив, обучение."
-        />
-        <meta property="og:url" content="https://kogtistudio.by/careers" />
+        <meta property="og:title" content={seo.ogTitle} />
+        <meta property="og:description" content={seo.ogDescription} />
+        <meta property="og:url" content={pageUrl(seo)} />
         <meta property="og:type" content="article" />
         <meta property="og:image" content="https://kogtistudio.by/og-image.jpg" />
         <script type="application/ld+json">
@@ -68,10 +65,10 @@ const Careers = () => {
               "@type": "Place",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "ул. Ленина, 26, БЦ СИТИ, 3 этаж, офис 314",
+                "streetAddress": "ул. Янки Купалы, 2, 1 этаж",
                 "addressLocality": "Витебск",
                 "addressRegion": "Витебская область",
-                "postalCode": "210026",
+                "postalCode": "210005",
                 "addressCountry": "BY",
               },
             },
@@ -124,7 +121,7 @@ const Careers = () => {
             {/* HERO */}
             <div className="text-center mb-12">
               <p className="text-sm uppercase tracking-widest text-primary mb-4 font-semibold">
-                Вакансия · студия KOGTI · ул. Ленина 26
+                Вакансия · студия KOGTI · ул. Янки Купалы 2
               </p>
               <h1 className="text-4xl md:text-6xl font-bold text-foreground mb-6">
                 Работа мастером маникюра в&nbsp;Витебске
@@ -160,7 +157,7 @@ const Careers = () => {
                 </p>
                 <p className="text-lg">Предлагаю Вам вступить в нашу команду!</p>
                 <p>
-                  Мы студия красоты в центре города — <strong>ул. Ленина 26</strong>. В KOGTI работают
+                  Мы студия красоты в центре города — <strong>ул. Янки Купалы 2</strong>. В KOGTI работают
                   комфортные, ответственные и общительные люди.
                 </p>
 
@@ -202,7 +199,7 @@ const Careers = () => {
               <div className="relative rounded-2xl overflow-hidden aspect-[4/5] shadow-xl">
                 <LazyImage
                   src={team2}
-                  alt="Мастера маникюра студии KOGTI на рабочем месте — Витебск, ул. Ленина 26"
+                  alt="Мастера маникюра студии KOGTI на рабочем месте — Витебск, ул. Янки Купалы 2"
                   wrapperClassName="absolute inset-0"
                   imgClassName="w-full h-full object-cover"
                 />
@@ -214,7 +211,7 @@ const Careers = () => {
               <Card className="p-6 bg-card/50 backdrop-blur-sm border border-border/50">
                 <h3 className="font-semibold text-foreground mb-2">Центр Витебска</h3>
                 <p className="text-sm text-muted-foreground">
-                  БЦ СИТИ на ул. Ленина 26 — удобная локация, поток клиентов
+                  ул. Янки Купалы 2 — удобная локация, поток клиентов
                 </p>
               </Card>
               <Card className="p-6 bg-card/50 backdrop-blur-sm border border-border/50">
@@ -273,7 +270,7 @@ const Careers = () => {
               <p>
                 Ищешь <strong>работу мастером маникюра в&nbsp;Витебске</strong>? Студия KOGTI открывает
                 актуальную <strong>вакансию мастера маникюра&nbsp;— Витебск</strong>, центр города,
-                БЦ&nbsp;СИТИ на&nbsp;ул.&nbsp;Ленина&nbsp;26. Мы предлагаем растущий процент до&nbsp;45%,
+                ул.&nbsp;Янки&nbsp;Купалы&nbsp;2. Мы предлагаем растущий процент до&nbsp;45%,
                 удобный график «выход под запись», все чаевые остаются мастеру, оборудованное рабочее
                 место и&nbsp;поддержку дружного коллектива.
               </p>

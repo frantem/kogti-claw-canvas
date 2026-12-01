@@ -1,0 +1,7 @@
+# Project rules
+
+- Per-page `<head>` data (title, description, canonical) for public routes lives in `src/lib/seoPages.ts`; pages read it via react-helmet and the `kogti-route-html` plugin in `vite.config.ts` writes `dist/<route>/index.html` from it. Why: the site is a static SPA on the owner's nginx, and crawlers must see a per-route canonical without running JS.
+- A new public route needs four edits: `src/App.tsx`, `src/lib/seoPages.ts`, `public/sitemap.xml`, and the route list in `deploy/nginx.example.conf`. Why: nginx returns 404 for any path not listed.
+- The owner deploys with `npm ci` on their server, so `package-lock.json` must be regenerated (`npm install --package-lock-only`) after any dependency change. Why: an out-of-sync lockfile breaks the production build.
+- Section navigation goes through `<Link to="/#id">` and `ScrollManager`/`scrollToSection`; never call `scrollIntoView` directly. Why: home sections mount lazily and shift height, so a plain scroll misses.
+- vitest is pinned to v3 and `@testing-library/jest-dom` to v6. Why: the project is on Vite 5; newer majors require a newer Vite.

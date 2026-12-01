@@ -13,6 +13,8 @@ import Privacy from "./pages/Privacy";
 import About from "./pages/About";
 import FAQ from "./pages/FAQ";
 import Careers from "./pages/Careers";
+import ScrollManager from "@/components/ScrollManager";
+import NoIndex from "@/components/NoIndex";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -33,10 +35,11 @@ const App = () => {
           <Toaster />
           <Sonner />
           <BrowserRouter>
+            <ScrollManager />
             <Routes>
               <Route path="/" element={<Index />} />
-              <Route path="/auth" element={<Auth />} />
-              <Route path="/admin" element={<Admin />} />
+              <Route path="/auth" element={<><NoIndex /><Auth /></>} />
+              <Route path="/admin" element={<><NoIndex /><Admin /></>} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/about" element={<About />} />
               <Route path="/faq" element={<FAQ />} />

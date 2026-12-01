@@ -1,4 +1,5 @@
-import { useState, useEffect, useRef, ReactNode } from 'react';
+import { useState, useEffect, useRef, useSyncExternalStore, ReactNode } from 'react';
+import { isDeferredRevealed, subscribeDeferredReveal } from '@/lib/deferredReveal';
 
 interface DeferredSectionProps {
   children: ReactNode;
@@ -7,6 +8,8 @@ interface DeferredSectionProps {
 
 const DeferredSection = ({ children, delay = 100 }: DeferredSectionProps) => {
   const [shouldRender, setShouldRender] = useState(false);
+  // Menu navigation asks every section to mount so its anchor exists.
+  const revealed = useSyncExternalStore(subscribeDeferredReveal, isDeferredRevealed);
   const [isInView, setIsInView] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -41,7 +44,7 @@ const DeferredSection = ({ children, delay = 100 }: DeferredSectionProps) => {
     }
   }, [isInView, delay, shouldRender]);
 
-  if (!shouldRender) {
+  if (!shouldRender && !revealed) {
     return (
       <div ref={ref} className="min-h-[200px] bg-muted/20 deferred-section" />
     );

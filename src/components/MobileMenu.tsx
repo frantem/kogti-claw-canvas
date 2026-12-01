@@ -1,45 +1,25 @@
-import { useState, useCallback } from "react";
-import { useNavigate, useLocation } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 
-type MenuItem =
-  | { label: string; type: "anchor"; id: string }
-  | { label: string; type: "route"; to: string };
-
-const menuItems: MenuItem[] = [
-  { label: "Главная", type: "anchor", id: "hero" },
-  { label: "Услуги", type: "anchor", id: "services" },
-  { label: "Наша команда", type: "anchor", id: "team" },
-  { label: "Контакты", type: "anchor", id: "contact" },
-  { label: "Как нас найти", type: "anchor", id: "location" },
-  { label: "О нас", type: "route", to: "/about" },
-  { label: "Вопросы и ответы", type: "route", to: "/faq" },
-  { label: "Вакансии", type: "route", to: "/careers" },
+const menuItems: { label: string; to: string }[] = [
+  { label: "Главная", to: "/" },
+  { label: "Услуги", to: "/#services" },
+  { label: "Наша команда", to: "/#team" },
+  { label: "Контакты", to: "/#contact" },
+  { label: "Как нас найти", to: "/#location" },
+  { label: "О нас", to: "/about" },
+  { label: "Вопросы и ответы", to: "/faq" },
+  { label: "Вакансии", to: "/careers" },
 ];
 
 const MobileMenu = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const navigate = useNavigate();
   const location = useLocation();
 
-  const handleClick = useCallback(
-    (item: MenuItem) => {
-      setIsOpen(false);
-      setTimeout(() => {
-        if (item.type === "route") {
-          navigate(item.to);
-          window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-          return;
-        }
-        // anchor
-        if (location.pathname !== "/") {
-          navigate(`/#${item.id}`);
-          return;
-        }
-        document.getElementById(item.id)?.scrollIntoView({ behavior: "smooth" });
-      }, 300);
-    },
-    [navigate, location.pathname]
-  );
+  // Any navigation closes the menu; scrolling is handled by ScrollManager.
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location.key]);
 
   return (
     <div className="md:hidden">
@@ -74,9 +54,11 @@ const MobileMenu = () => {
       >
         <nav className="flex flex-col items-center justify-center h-full gap-2">
           {menuItems.map((item, i) => (
-            <button
+            <Link
               key={item.label}
-              onClick={() => handleClick(item)}
+              to={item.to}
+              onClick={() => setIsOpen(false)}
+              tabIndex={isOpen ? 0 : -1}
               className={`text-xl font-medium text-white/80 hover:text-tropical-gold py-3 px-8 rounded-xl transition-all duration-300 ${
                 isOpen
                   ? "opacity-100 translate-y-0"
@@ -87,7 +69,7 @@ const MobileMenu = () => {
               }}
             >
               {item.label}
-            </button>
+            </Link>
           ))}
         </nav>
       </div>
