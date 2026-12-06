@@ -5,3 +5,5 @@
 - The owner deploys with `npm ci` on their server, so `package-lock.json` must be regenerated (`npm install --package-lock-only`) after any dependency change. Why: an out-of-sync lockfile breaks the production build.
 - Section navigation goes through `<Link to="/#id">` and `ScrollManager`/`scrollToSection`; never call `scrollIntoView` directly. Why: home sections mount lazily and shift height, so a plain scroll misses.
 - vitest is pinned to v3 and `@testing-library/jest-dom` to v6. Why: the project is on Vite 5; newer majors require a newer Vite.
+- Public settings use an explicit key allowlist; catalog reads require an in-stock parent, and storage writes require authenticated ownership. Why: public content stays accessible without exposing private settings or permitting cross-user file changes.
+- Run `src/test/securityPolicies.sql` with the Supabase read-query tool after changing these policies. Why: it evaluates installed rules against allowed and forbidden sample rows without altering live data.
