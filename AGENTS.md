@@ -7,3 +7,7 @@
 - vitest is pinned to v3 and `@testing-library/jest-dom` to v6. Why: the project is on Vite 5; newer majors require a newer Vite.
 - Public settings use an explicit key allowlist; catalog reads require an in-stock parent, and storage writes require authenticated ownership. Why: public content stays accessible without exposing private settings or permitting cross-user file changes.
 - Run `src/test/securityPolicies.sql` with the Supabase read-query tool after changing these policies. Why: it evaluates installed rules against allowed and forbidden sample rows without altering live data.
+- Guests of the loyalty card have no accounts: the browser reaches loyalty data only through the `loyalty_check_in` and `loyalty_get_card` database functions, and the `loyalty_*` tables stay admin-only. Why: the tables hold guests' phone numbers.
+- The stamp and discount rule lives in `src/lib/loyalty.ts` (tested in `src/test/loyalty.test.ts`); the database only counts visits and enforces the pause between stamps. Why: one place to change the rule, shared by the guest card and the admin list.
+- A first request that changes data on page load (the tag scan on `/card`) runs through `useQuery`, not `useMutation` in an effect. Why: React StrictMode remounts drop the mutation result and the page hangs on loading.
+- Service routes that must open but stay out of search (`/auth`, `/admin`, `/card`) need only `src/App.tsx` with `<NoIndex />` and the noindex route list in `deploy/nginx.example.conf`. Why: they have no SEO data or sitemap entry.
