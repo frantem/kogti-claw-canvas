@@ -127,7 +127,10 @@ const RegistrationForm = ({
         <Input
           id="loyalty-name"
           value={name}
-          onChange={(e) => setName(e.target.value)}
+          onChange={(e) => {
+            setName(e.target.value);
+            setError(null);
+          }}
           autoComplete="given-name"
           maxLength={60}
           placeholder="Анна"
@@ -143,7 +146,10 @@ const RegistrationForm = ({
           type="tel"
           inputMode="tel"
           value={phone}
-          onChange={(e) => setPhone(e.target.value)}
+          onChange={(e) => {
+            setPhone(e.target.value);
+            setError(null);
+          }}
           autoComplete="tel"
           maxLength={24}
           placeholder="+375 29 123-45-67"
@@ -171,7 +177,7 @@ const RegistrationForm = ({
       )}
       <button type="submit" disabled={pending} className="btn-modern flex w-full items-center justify-center gap-2 disabled:opacity-60">
         {pending && <Loader2 className="h-4 w-4 animate-spin" />}
-        Получить карту и первый штамп
+        Получить карту
       </button>
     </form>
   );
@@ -353,7 +359,7 @@ const LoyaltyCard = () => {
         <h1 className="mt-2 text-2xl font-medium tracking-tight">
           {needsRegistration ? "Ваша карта почти готова" : "Подарки за каждый визит"}
         </h1>
-        <p className="mt-2 text-sm text-tropical-cream/60">Каждый 5-й визит — скидка 10%, каждый 10-й — 20%</p>
+        <p className="mx-auto mt-2 max-w-[16rem] text-sm text-tropical-cream/60">Каждый 5-й визит — скидка 10%, каждый 10-й — 20%</p>
       </header>
 
       <StampCard
