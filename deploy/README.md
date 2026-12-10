@@ -243,7 +243,7 @@ curl -sI https://kogtistudio.by/about/ | grep -i location     # https://kogtistu
 curl -sI https://kogtistudio.by/index.html | grep -i location # https://kogtistudio.by/
 ```
 
-Страницы сайта: `/`, `/about`, `/faq`, `/careers`, `/privacy` (индексируются), `/auth` и `/admin` (открываются, но закрыты от поисковиков). Все остальные адреса отвечают 404 страницей `public/404.html`. При добавлении новой страницы допишите её в `src/lib/seoPages.ts`, `public/sitemap.xml` и в список страниц в `deploy/nginx.example.conf`.
+Страницы сайта: `/`, `/about`, `/faq`, `/careers`, `/privacy` (индексируются), `/auth`, `/admin` и `/card` — карта лояльности гостя (открываются, но закрыты от поисковиков). Все остальные адреса отвечают 404 страницей `public/404.html`. При добавлении новой страницы допишите её в `src/lib/seoPages.ts`, `public/sitemap.xml` и в список страниц в `deploy/nginx.example.conf`.
 
 После этого:
 - Google Search Console → «Индексирование страниц» → открыть каждую причину («Вариант страницы с тегом canonical», «Страница является копией…») → «Проверить исправление»; затем «Файлы Sitemap» → отправить `https://kogtistudio.by/sitemap.xml` заново.

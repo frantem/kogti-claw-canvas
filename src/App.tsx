@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -15,6 +15,9 @@ import FAQ from "./pages/FAQ";
 import Careers from "./pages/Careers";
 import ScrollManager from "@/components/ScrollManager";
 import NoIndex from "@/components/NoIndex";
+
+// Guests open the card from a tag in the studio; keep it out of the home page bundle.
+const LoyaltyCard = lazy(() => import("./pages/LoyaltyCard"));
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -44,6 +47,15 @@ const App = () => {
               <Route path="/about" element={<About />} />
               <Route path="/faq" element={<FAQ />} />
               <Route path="/careers" element={<Careers />} />
+              <Route
+                path="/card"
+                element={
+                  <Suspense fallback={<div className="min-h-screen bg-tropical-dark" />}>
+                    <NoIndex />
+                    <LoyaltyCard />
+                  </Suspense>
+                }
+              />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </BrowserRouter>

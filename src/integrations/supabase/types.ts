@@ -78,6 +78,130 @@ export type Database = {
         }
         Relationships: []
       }
+      loyalty_cards: {
+        Row: {
+          consent_at: string
+          created_at: string
+          id: string
+          name: string
+          phone: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          consent_at?: string
+          created_at?: string
+          id?: string
+          name: string
+          phone: string
+          updated_at?: string
+        }
+        Update: {
+          consent_at?: string
+          created_at?: string
+          id?: string
+          name?: string
+          phone?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      loyalty_devices: {
+        Row: {
+          card_id: string
+          created_at: string
+          id: string
+          token_hash: string
+        }
+        ComputedFields: never
+        Insert: {
+          card_id: string
+          created_at?: string
+          id?: string
+          token_hash: string
+        }
+        Update: {
+          card_id?: string
+          created_at?: string
+          id?: string
+          token_hash?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "loyalty_devices_card_id_fkey"
+            columns: ["card_id"]
+            isOneToOne: false
+            referencedRelation: "loyalty_cards"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loyalty_devices_card_id_fkey"
+            columns: ["card_id"]
+            isOneToOne: false
+            referencedRelation: "loyalty_cards_overview"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      loyalty_settings: {
+        Row: {
+          cooldown_hours: number
+          id: boolean
+          station_token: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          cooldown_hours?: number
+          id?: boolean
+          station_token?: string
+          updated_at?: string
+        }
+        Update: {
+          cooldown_hours?: number
+          id?: boolean
+          station_token?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      loyalty_visits: {
+        Row: {
+          card_id: string
+          created_at: string
+          id: string
+          source: string
+        }
+        ComputedFields: never
+        Insert: {
+          card_id: string
+          created_at?: string
+          id?: string
+          source?: string
+        }
+        Update: {
+          card_id?: string
+          created_at?: string
+          id?: string
+          source?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "loyalty_visits_card_id_fkey"
+            columns: ["card_id"]
+            isOneToOne: false
+            referencedRelation: "loyalty_cards"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "loyalty_visits_card_id_fkey"
+            columns: ["card_id"]
+            isOneToOne: false
+            referencedRelation: "loyalty_cards_overview"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       masters: {
         Row: {
           avatar_url: string | null
@@ -331,10 +455,34 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      loyalty_cards_overview: {
+        Row: {
+          created_at: string | null
+          id: string | null
+          last_visit_at: string | null
+          name: string | null
+          phone: string | null
+          total_visits: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      loyalty_card_json: { Args: { _card_id: string }; Returns: Json }
+      loyalty_check_in: {
+        Args: {
+          p_device?: string
+          p_name?: string
+          p_phone?: string
+          p_station: string
+        }
+        Returns: Json
+      }
+      loyalty_get_card: { Args: { p_device: string }; Returns: Json }
+      loyalty_token_hash: { Args: { _token: string }; Returns: string }
+      loyalty_try_stamp: { Args: { _card_id: string }; Returns: boolean }
       match_documents: {
         Args: { filter?: Json; match_count?: number; query_embedding: string }
         Returns: {

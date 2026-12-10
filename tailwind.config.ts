@@ -96,11 +96,53 @@ export default {
 					to: {
 						height: '0'
 					}
+				},
+				'stamp-in': {
+					'0%': { transform: 'scale(2.6) rotate(-18deg)', opacity: '0' },
+					'55%': { transform: 'scale(0.88) rotate(var(--stamp-tilt, 0deg))', opacity: '1' },
+					'75%': { transform: 'scale(1.08) rotate(var(--stamp-tilt, 0deg))' },
+					'100%': { transform: 'scale(1) rotate(var(--stamp-tilt, 0deg))', opacity: '1' }
+				},
+				'stamp-ring': {
+					'0%': { transform: 'scale(0.6)', opacity: '0.9' },
+					'100%': { transform: 'scale(2.6)', opacity: '0' }
+				},
+				'stamp-spark': {
+					'0%': { transform: 'rotate(var(--spark-angle)) translateY(-6px) scale(1)', opacity: '1' },
+					'100%': { transform: 'rotate(var(--spark-angle)) translateY(-44px) scale(0)', opacity: '0' }
+				},
+				'card-thud': {
+					'0%, 100%': { transform: 'translateY(0) scale(1)' },
+					'35%': { transform: 'translateY(3px) scale(0.985)' }
+				},
+				'sheen': {
+					'0%': { transform: 'translateX(-130%) skewX(-18deg)' },
+					'55%, 100%': { transform: 'translateX(230%) skewX(-18deg)' }
+				},
+				'rise-in': {
+					'0%': { transform: 'translateY(16px)', opacity: '0' },
+					'100%': { transform: 'translateY(0)', opacity: '1' }
+				},
+				'glow-pulse': {
+					'0%, 100%': { opacity: '0.55' },
+					'50%': { opacity: '1' }
+				},
+				'drift': {
+					'0%, 100%': { transform: 'translate3d(0, 0, 0) scale(1)' },
+					'50%': { transform: 'translate3d(4%, -6%, 0) scale(1.12)' }
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
+				'accordion-up': 'accordion-up 0.2s ease-out',
+				'stamp-in': 'stamp-in 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both',
+				'stamp-ring': 'stamp-ring 0.8s ease-out 0.25s both',
+				'stamp-spark': 'stamp-spark 0.7s ease-out 0.28s both',
+				'card-thud': 'card-thud 0.35s ease-out 0.28s',
+				'sheen': 'sheen 5.5s ease-in-out infinite',
+				'rise-in': 'rise-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both',
+				'glow-pulse': 'glow-pulse 2.4s ease-in-out infinite',
+				'drift': 'drift 14s ease-in-out infinite'
 			}
 		}
 	},
