@@ -7,7 +7,7 @@ const seo = SEO_PAGES.privacy;
 
 const Privacy = () => {
   return (
-    <div className="min-h-screen bg-[hsl(var(--tropical-dark))] text-[hsl(var(--tropical-cream))]">
+    <div className="min-h-screen bg-background text-foreground">
       <Helmet>
         <title>{seo.title}</title>
         <meta name="description" content={seo.description} />
@@ -21,13 +21,13 @@ const Privacy = () => {
       <div className="container mx-auto px-6 py-12 max-w-3xl">
         <Link
           to="/"
-          className="inline-flex items-center gap-2 text-[hsl(var(--tropical-gold))] hover:text-[hsl(var(--tropical-gold-light))] transition-colors mb-8"
+          className="inline-flex items-center gap-2 text-primary hover:text-brand-dark transition-colors mb-8"
         >
           <ArrowLeft className="w-5 h-5" />
           Назад на главную
         </Link>
 
-        <h1 className="text-3xl md:text-4xl font-bold mb-8 text-[hsl(var(--tropical-gold))]">
+        <h1 className="text-3xl md:text-4xl font-bold mb-8 text-primary">
           Политика конфиденциальности
         </h1>
 
@@ -37,7 +37,7 @@ const Privacy = () => {
           </p>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[hsl(var(--tropical-gold))]">
+            <h2 className="text-xl font-semibold mb-3 text-primary">
               1. Общие положения
             </h2>
             <p>
@@ -56,7 +56,7 @@ const Privacy = () => {
                 href="https://pravo.by/document/?guid=3871&p0=H11900099"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[hsl(var(--tropical-gold))] underline hover:text-[hsl(var(--tropical-gold-light))]"
+                className="text-primary underline hover:text-brand-dark"
               >
                 Законом Республики Беларусь от 07.05.2021 №99-З «О защите персональных данных»
               </a>.
@@ -64,7 +64,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[hsl(var(--tropical-gold))]">
+            <h2 className="text-xl font-semibold mb-3 text-primary">
               2. Какие данные обрабатываются
             </h2>
             <p>Оператор обрабатывает следующие категории данных:</p>
@@ -125,7 +125,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[hsl(var(--tropical-gold))]">
+            <h2 className="text-xl font-semibold mb-3 text-primary">
               3. Обработка переписки в Instagram и автоматизированный помощник
             </h2>
             <p>
@@ -159,7 +159,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[hsl(var(--tropical-gold))]">
+            <h2 className="text-xl font-semibold mb-3 text-primary">
               4. Цели обработки данных
             </h2>
             <ul className="list-disc pl-6 space-y-1">
@@ -177,33 +177,33 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[hsl(var(--tropical-gold))]">
+            <h2 className="text-xl font-semibold mb-3 text-primary">
               5. Использование файлов cookie
             </h2>
             <p>Сайт использует следующие файлы cookie:</p>
 
             <h3 className="font-semibold mt-4 mb-2">Аналитические (Яндекс.Метрика, счётчик 103536003)</h3>
             <div className="overflow-x-auto">
-              <table className="w-full text-sm border border-[hsl(var(--tropical-gold)/0.3)] rounded-lg overflow-hidden">
+              <table className="w-full text-sm border border-rosegold/30 rounded-lg overflow-hidden">
                 <thead>
-                  <tr className="bg-[hsl(var(--tropical-green))]">
-                    <th className="text-left p-3 border-b border-[hsl(var(--tropical-gold)/0.2)]">Cookie</th>
-                    <th className="text-left p-3 border-b border-[hsl(var(--tropical-gold)/0.2)]">Назначение</th>
-                    <th className="text-left p-3 border-b border-[hsl(var(--tropical-gold)/0.2)]">Срок</th>
+                  <tr className="bg-secondary">
+                    <th className="text-left p-3 border-b border-rosegold/20">Cookie</th>
+                    <th className="text-left p-3 border-b border-rosegold/20">Назначение</th>
+                    <th className="text-left p-3 border-b border-rosegold/20">Срок</th>
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b border-[hsl(var(--tropical-gold)/0.1)]">
+                  <tr className="border-b border-rosegold/10">
                     <td className="p-3 font-mono text-xs">_ym_uid</td>
                     <td className="p-3">Уникальный идентификатор пользователя</td>
                     <td className="p-3">1 год</td>
                   </tr>
-                  <tr className="border-b border-[hsl(var(--tropical-gold)/0.1)]">
+                  <tr className="border-b border-rosegold/10">
                     <td className="p-3 font-mono text-xs">_ym_d</td>
                     <td className="p-3">Дата первого визита</td>
                     <td className="p-3">1 год</td>
                   </tr>
-                  <tr className="border-b border-[hsl(var(--tropical-gold)/0.1)]">
+                  <tr className="border-b border-rosegold/10">
                     <td className="p-3 font-mono text-xs">_ym_isad</td>
                     <td className="p-3">Определение блокировщика рекламы</td>
                     <td className="p-3">2 дня</td>
@@ -223,7 +223,7 @@ const Privacy = () => {
 
             <h3 className="font-semibold mt-4 mb-2">Технические</h3>
             <p>
-              Технические cookie (например, <code className="text-xs bg-[hsl(var(--tropical-green))] px-1.5 py-0.5 rounded">sidebar:state</code>)
+              Технические cookie (например, <code className="text-xs bg-secondary px-1.5 py-0.5 rounded">sidebar:state</code>)
               используются для корректной работы административной панели сайта и не содержат персональных данных.
             </p>
             <p className="mt-2">
@@ -233,7 +233,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[hsl(var(--tropical-gold))]">
+            <h2 className="text-xl font-semibold mb-3 text-primary">
               6. Кому передаются данные
             </h2>
             <p>
@@ -254,7 +254,7 @@ const Privacy = () => {
                   href="https://dikidi.net/privacy"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[hsl(var(--tropical-gold))] underline hover:text-[hsl(var(--tropical-gold-light))]"
+                  className="text-primary underline hover:text-brand-dark"
                 >
                   политикой конфиденциальности Dikidi
                 </a>.
@@ -279,7 +279,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[hsl(var(--tropical-gold))]">
+            <h2 className="text-xl font-semibold mb-3 text-primary">
               7. Сроки хранения данных
             </h2>
             <ul className="list-disc pl-6 space-y-1">
@@ -301,7 +301,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[hsl(var(--tropical-gold))]">
+            <h2 className="text-xl font-semibold mb-3 text-primary">
               8. Права пользователя
             </h2>
             <p>В соответствии с Законом №99-З вы имеете право:</p>
@@ -314,7 +314,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[hsl(var(--tropical-gold))]">
+            <h2 className="text-xl font-semibold mb-3 text-primary">
               9. Удаление данных
             </h2>
             <p>
@@ -328,7 +328,7 @@ const Privacy = () => {
                   href="https://instagram.com/kogti.studio_"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[hsl(var(--tropical-gold))] underline hover:text-[hsl(var(--tropical-gold-light))]"
+                  className="text-primary underline hover:text-brand-dark"
                 >
                   @kogti.studio_
                 </a>{" "}
@@ -338,7 +338,7 @@ const Privacy = () => {
                 или напишите на электронную почту{" "}
                 <a
                   href="mailto:kotovich08.09@mail.ru"
-                  className="text-[hsl(var(--tropical-gold))] underline hover:text-[hsl(var(--tropical-gold-light))]"
+                  className="text-primary underline hover:text-brand-dark"
                 >
                   kotovich08.09@mail.ru
                 </a>
@@ -359,7 +359,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[hsl(var(--tropical-gold))]">
+            <h2 className="text-xl font-semibold mb-3 text-primary">
               10. Контактная информация
             </h2>
             <p>ИП Котович Ольга Александровна</p>
@@ -372,7 +372,7 @@ const Privacy = () => {
               Email:{" "}
               <a
                 href="mailto:kotovich08.09@mail.ru"
-                className="text-[hsl(var(--tropical-gold))] underline hover:text-[hsl(var(--tropical-gold-light))]"
+                className="text-primary underline hover:text-brand-dark"
               >
                 kotovich08.09@mail.ru
               </a>
@@ -383,7 +383,7 @@ const Privacy = () => {
                 href="https://instagram.com/kogti.studio_"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[hsl(var(--tropical-gold))] underline hover:text-[hsl(var(--tropical-gold-light))]"
+                className="text-primary underline hover:text-brand-dark"
               >
                 @kogti.studio_
               </a>
@@ -396,7 +396,7 @@ const Privacy = () => {
           </section>
 
           <section>
-            <h2 className="text-xl font-semibold mb-3 text-[hsl(var(--tropical-gold))]">
+            <h2 className="text-xl font-semibold mb-3 text-primary">
               11. Изменения политики
             </h2>
             <p>
@@ -404,7 +404,7 @@ const Privacy = () => {
               адресу{" "}
               <Link
                 to="/privacy"
-                className="text-[hsl(var(--tropical-gold))] underline hover:text-[hsl(var(--tropical-gold-light))]"
+                className="text-primary underline hover:text-brand-dark"
               >
                 kogtistudio.by/privacy
               </Link>{" "}

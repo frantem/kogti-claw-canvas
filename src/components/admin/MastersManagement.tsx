@@ -216,10 +216,10 @@ export function MastersManagement() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+        <h2 className="text-3xl font-bold bg-gradient-to-r from-brand to-rosegold bg-clip-text text-transparent">
           Управление мастерами
         </h2>
-        <Button onClick={startCreate} className="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700">
+        <Button onClick={startCreate} className="flex items-center gap-2 bg-gradient-to-r from-brand to-rosegold hover:from-brand-dark hover:to-brand">
           <Plus className="h-4 w-4" />
           Добавить мастера
         </Button>
@@ -227,7 +227,7 @@ export function MastersManagement() {
 
       {(isCreating || editingId) && (
         <Card className="shadow-lg border-primary/20">
-          <CardHeader className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20">
+          <CardHeader className="bg-gradient-to-r from-cream to-secondary/70">
             <CardTitle className="text-xl text-primary">{isCreating ? 'Новый мастер' : 'Редактировать мастера'}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -336,7 +336,7 @@ export function MastersManagement() {
                     size="sm"
                     onClick={() => moveMasterUp(master)}
                     disabled={masters.findIndex(m => m.id === master.id) === 0 || movingId === master.id}
-                    className="hover:bg-blue-50 hover:border-blue-300"
+                    className="hover:bg-rosegold-light/25 hover:border-brand/50"
                   >
                     <ArrowUp className="h-4 w-4" />
                   </Button>
@@ -345,7 +345,7 @@ export function MastersManagement() {
                     size="sm"
                     onClick={() => moveMasterDown(master)}
                     disabled={masters.findIndex(m => m.id === master.id) === masters.length - 1 || movingId === master.id}
-                    className="hover:bg-blue-50 hover:border-blue-300"
+                    className="hover:bg-rosegold-light/25 hover:border-brand/50"
                   >
                     <ArrowDown className="h-4 w-4" />
                   </Button>
@@ -353,7 +353,7 @@ export function MastersManagement() {
                     variant="outline"
                     size="sm"
                     onClick={() => startEdit(master)}
-                    className="hover:bg-blue-50 hover:border-blue-300"
+                    className="hover:bg-rosegold-light/25 hover:border-brand/50"
                   >
                     <Edit className="h-4 w-4" />
                   </Button>
@@ -384,17 +384,17 @@ export function MastersManagement() {
               </div>
               
               {master.booking_link && (
-                <div className="bg-blue-50 dark:bg-blue-900/20 p-3 rounded-lg">
-                  <p className="text-sm font-medium text-blue-700 dark:text-blue-300">Ссылка для записи</p>
-                  <p className="text-sm text-blue-600 dark:text-blue-400 truncate">{master.booking_link}</p>
+                <div className="bg-rosegold-light/20 p-3 rounded-lg">
+                  <p className="text-sm font-medium text-brand-dark">Ссылка для записи</p>
+                  <p className="text-sm text-brand-dark truncate">{master.booking_link}</p>
                 </div>
               )}
               
               <div className="flex items-center justify-between pt-2">
                 <span className={`px-2 py-1 rounded-full text-xs font-medium ${
                   master.is_active 
-                    ? 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400' 
-                    : 'bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400'
+                    ? 'bg-rosegold-light/35 text-foreground'
+                    : 'bg-secondary text-muted-foreground'
                 }`}>
                   {master.is_active ? 'Активен' : 'Неактивен'}
                 </span>

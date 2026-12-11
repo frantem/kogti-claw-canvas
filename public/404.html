@@ -6,6 +6,15 @@
     <title>404 - Страница не найдена | KOGTI</title>
     <meta name="robots" content="noindex, nofollow">
     <style>
+        :root {
+            --brand: #D97861;
+            --brand-dark: #CE655B;
+            --rosegold-light: #D9A6A8;
+            --cream: #F6EFE6;
+            --warm: #E4DED4;
+            --text: #3A2E2A;
+            --text-muted: #8A7A72;
+        }
         * {
             margin: 0;
             padding: 0;
@@ -17,8 +26,8 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: #fff;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--warm) 55%, var(--rosegold-light) 100%);
+            color: var(--text);
             padding: 20px;
         }
         .container {
@@ -28,6 +37,7 @@
         .error-code {
             font-size: 120px;
             font-weight: bold;
+            color: var(--brand);
             opacity: 0.3;
             line-height: 1;
             margin-bottom: 20px;
@@ -38,25 +48,26 @@
             font-weight: 600;
         }
         p {
+            color: var(--text-muted);
             font-size: 18px;
-            opacity: 0.9;
             margin-bottom: 32px;
             line-height: 1.6;
         }
         .button {
             display: inline-block;
-            background: #fff;
-            color: #667eea;
+            background: var(--brand);
+            color: var(--cream);
             padding: 14px 32px;
             border-radius: 8px;
             text-decoration: none;
             font-weight: 600;
             font-size: 16px;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
         }
         .button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            background: var(--brand-dark);
+            box-shadow: 0 10px 30px var(--rosegold-light);
         }
     </style>
 </head>

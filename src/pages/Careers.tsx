@@ -141,9 +141,9 @@ const Careers = () => {
                 eager
                 fetchPriority="high"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/10 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-scrim/65 via-scrim/10 to-transparent" />
               <div className="absolute bottom-6 left-6 right-6 md:bottom-10 md:left-10">
-                <p className="text-white/90 text-sm md:text-base max-w-md backdrop-blur-sm bg-black/20 rounded-xl p-3 md:p-4">
+                <p className="text-on-image/90 text-sm md:text-base max-w-md backdrop-blur-sm bg-scrim/25 rounded-xl p-3 md:p-4">
                   Уютная студия в центре города. Светло, чисто, дружно.
                 </p>
               </div>

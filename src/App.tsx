@@ -50,7 +50,7 @@ const App = () => {
               <Route
                 path="/card"
                 element={
-                  <Suspense fallback={<div className="min-h-screen bg-tropical-dark" />}>
+                  <Suspense fallback={<div className="min-h-screen bg-cream" />}>
                     <NoIndex />
                     <LoyaltyCard />
                   </Suspense>

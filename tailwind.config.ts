@@ -65,15 +65,29 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-				// Tropical theme custom colors
-				tropical: {
-					dark: 'hsl(var(--tropical-dark))',
-					green: 'hsl(var(--tropical-green))',
-					'green-light': 'hsl(var(--tropical-green-light))',
-					gold: 'hsl(var(--tropical-gold))',
-					'gold-light': 'hsl(var(--tropical-gold-light))',
-					cream: 'hsl(var(--tropical-cream))'
-				}
+				brand: {
+					DEFAULT: 'hsl(var(--brand))',
+					dark: 'hsl(var(--brand-dark))'
+				},
+				peach: 'hsl(var(--peach))',
+				apricot: 'hsl(var(--apricot))',
+				rosegold: {
+					DEFAULT: 'hsl(var(--rosegold))',
+					light: 'hsl(var(--rosegold-light))'
+				},
+				cream: 'hsl(var(--cream))',
+				warm: 'hsl(var(--warm))',
+				'on-image': 'hsl(var(--on-image))',
+				scrim: 'hsl(var(--scrim))'
+			},
+			backgroundImage: {
+				'brand': 'var(--gradient-brand)',
+				'section': 'var(--gradient-section)'
+			},
+			boxShadow: {
+				soft: 'var(--shadow-soft)',
+				glow: 'var(--shadow-glow)',
+				elegant: 'var(--shadow-elegant)'
 			},
 			borderRadius: {
 				lg: 'var(--radius)',

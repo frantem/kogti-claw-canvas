@@ -139,13 +139,13 @@ export function SettingsManagement() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+        <h2 className="text-3xl font-bold bg-gradient-to-r from-brand to-rosegold bg-clip-text text-transparent">
           Настройки сайта
         </h2>
         <Button 
           onClick={saveAllSettings} 
           disabled={saving}
-          className="flex items-center gap-2 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700"
+          className="flex items-center gap-2 bg-gradient-to-r from-brand to-peach hover:from-brand-dark hover:to-brand"
         >
           <Save className="h-4 w-4" />
           Сохранить все
@@ -154,7 +154,7 @@ export function SettingsManagement() {
 
       <div className="grid gap-6 md:grid-cols-2">
         <Card className="shadow-lg border-primary/20">
-          <CardHeader className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20">
+          <CardHeader className="bg-gradient-to-r from-cream to-secondary/70">
             <CardTitle className="text-xl text-primary flex items-center gap-2">
               <span>📝</span>
               Основная информация
@@ -183,7 +183,7 @@ export function SettingsManagement() {
         </Card>
 
         <Card className="shadow-lg border-primary/20">
-          <CardHeader className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20">
+          <CardHeader className="bg-gradient-to-r from-cream to-secondary/70">
             <CardTitle className="text-xl text-primary flex items-center gap-2">
               <span>📞</span>
               Контактная информация
@@ -240,7 +240,7 @@ export function SettingsManagement() {
           </CardContent>
         </Card>
         <Card className="shadow-lg border-primary/20 md:col-span-2">
-          <CardHeader className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20">
+          <CardHeader className="bg-gradient-to-r from-cream to-secondary/70">
             <CardTitle className="text-xl text-primary flex items-center gap-2">
               <span>🖼️</span>
               Изображения сайта

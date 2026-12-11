@@ -135,10 +135,10 @@ export function GalleryManagement() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+        <h2 className="text-3xl font-bold bg-gradient-to-r from-brand to-rosegold bg-clip-text text-transparent">
           Управление галереей
         </h2>
-        <Button onClick={startCreate} className="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700">
+        <Button onClick={startCreate} className="flex items-center gap-2 bg-gradient-to-r from-brand to-rosegold hover:from-brand-dark hover:to-brand">
           <Plus className="h-4 w-4" />
           Добавить изображение
         </Button>
@@ -146,7 +146,7 @@ export function GalleryManagement() {
 
       {(isCreating || editingId) && (
         <Card className="shadow-lg border-primary/20">
-          <CardHeader className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20">
+          <CardHeader className="bg-gradient-to-r from-cream to-secondary/70">
             <CardTitle className="text-xl text-primary">{isCreating ? 'Новое изображение' : 'Редактировать изображение'}</CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -244,7 +244,7 @@ export function GalleryManagement() {
                     variant="outline"
                     size="sm"
                     onClick={() => startEdit(image)}
-                    className="hover:bg-blue-50 hover:border-blue-300"
+                    className="hover:bg-rosegold-light/25 hover:border-brand/50"
                   >
                     <Edit className="h-4 w-4" />
                   </Button>
@@ -268,8 +268,8 @@ export function GalleryManagement() {
                 <div className="absolute top-2 right-2">
                   <span className={`px-2 py-1 rounded-full text-xs font-medium ${
                     image.is_active 
-                      ? 'bg-green-100 text-green-800 dark:bg-green-900/20 dark:text-green-400' 
-                      : 'bg-red-100 text-red-800 dark:bg-red-900/20 dark:text-red-400'
+                      ? 'bg-rosegold-light/35 text-foreground'
+                      : 'bg-secondary text-muted-foreground'
                   }`}>
                     {image.is_active ? 'Активно' : 'Скрыто'}
                   </span>

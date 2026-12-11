@@ -17,9 +17,9 @@ export const DikidiButton = ({
   const baseStyles = "inline-flex items-center justify-center whitespace-nowrap text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
   
   const variantStyles = {
-    default: "bg-gray-900 hover:bg-gray-800 text-white h-12 px-6 py-3 rounded-2xl",
-    secondary: "bg-transparent hover:bg-white/10 text-white border border-white/20 hover:border-white/40",
-    outline: "bg-transparent hover:bg-white/10 text-white border border-white/20 hover:border-white/40"
+    default: "bg-brand hover:bg-brand-dark text-primary-foreground shadow-soft h-12 px-6 py-3 rounded-2xl",
+    secondary: "bg-cream/10 hover:bg-cream/20 text-on-image border border-cream/25 hover:border-cream/50",
+    outline: "bg-cream/10 hover:bg-cream/20 text-on-image border border-cream/25 hover:border-cream/50"
   };
 
   return (

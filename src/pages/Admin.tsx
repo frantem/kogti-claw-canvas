@@ -22,7 +22,7 @@ export default function Admin() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-red-600 mb-4">Доступ запрещен</h1>
+          <h1 className="text-2xl font-bold text-brand-dark mb-4">Доступ запрещен</h1>
           <p className="text-muted-foreground">У вас нет прав администратора</p>
         </div>
       </div>

@@ -51,24 +51,24 @@ const writeDevice = (token: string | null) => {
 };
 
 const fieldClass =
-  "h-12 rounded-2xl border-tropical-gold/25 bg-tropical-cream/5 text-base text-tropical-cream placeholder:text-tropical-cream/35 focus-visible:ring-tropical-gold focus-visible:ring-offset-0";
+  "h-12 rounded-2xl border-brand/30 bg-cream text-base text-foreground placeholder:text-muted-foreground/70 focus-visible:ring-brand focus-visible:ring-offset-0";
 
 const Shell = ({ children }: { children: React.ReactNode }) => (
-  <main className="relative min-h-[100dvh] overflow-hidden bg-tropical-dark text-tropical-cream">
+  <main className="relative min-h-[100dvh] overflow-hidden bg-cream text-foreground">
     <Helmet>
       <title>Карта гостя | KOGTI</title>
     </Helmet>
     <div aria-hidden className="pointer-events-none absolute inset-0">
-      <div className="absolute -right-24 -top-24 h-80 w-80 animate-drift rounded-full bg-tropical-gold/15 blur-3xl" />
-      <div className="absolute -bottom-32 -left-24 h-96 w-96 animate-drift rounded-full bg-tropical-green-light/50 blur-3xl [animation-delay:-7s]" />
+      <div className="absolute -right-24 -top-24 h-80 w-80 animate-drift rounded-full bg-brand/15 blur-3xl" />
+      <div className="absolute -bottom-32 -left-24 h-96 w-96 animate-drift rounded-full bg-rosegold-light/50 blur-3xl [animation-delay:-7s]" />
     </div>
     <div className="relative mx-auto flex min-h-[100dvh] w-full max-w-sm flex-col px-5 pb-8 pt-10">{children}</div>
   </main>
 );
 
 const Footer = () => (
-  <p className="mt-auto pt-10 text-center text-xs text-tropical-cream/40">
-    <Link to="/" className="underline-offset-4 transition-colors hover:text-tropical-gold hover:underline">
+  <p className="mt-auto pt-10 text-center text-xs text-muted-foreground">
+    <Link to="/" className="underline-offset-4 transition-colors hover:text-brand hover:underline">
       kogtistudio.by
     </Link>
     {" · "}Витебск, ул. Янки Купалы 2
@@ -118,10 +118,10 @@ const RegistrationForm = ({
     <form
       onSubmit={submit}
       noValidate
-      className="mt-6 animate-rise-in space-y-4 rounded-3xl border border-tropical-gold/20 bg-tropical-green/40 p-5 backdrop-blur-xl [animation-delay:150ms]"
+      className="mt-6 animate-rise-in space-y-4 rounded-3xl border border-brand/20 bg-card/80 p-5 backdrop-blur-xl [animation-delay:150ms]"
     >
       <div className="space-y-1.5">
-        <Label htmlFor="loyalty-name" className="text-xs uppercase tracking-[0.2em] text-tropical-cream/60">
+        <Label htmlFor="loyalty-name" className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
           Имя
         </Label>
         <Input
@@ -138,7 +138,7 @@ const RegistrationForm = ({
         />
       </div>
       <div className="space-y-1.5">
-        <Label htmlFor="loyalty-phone" className="text-xs uppercase tracking-[0.2em] text-tropical-cream/60">
+        <Label htmlFor="loyalty-phone" className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
           Телефон
         </Label>
         <Input
@@ -161,11 +161,11 @@ const RegistrationForm = ({
           id="loyalty-consent"
           checked={consent}
           onCheckedChange={(value) => setConsent(value === true)}
-          className="mt-0.5 h-5 w-5 rounded-md border-tropical-gold/60 data-[state=checked]:bg-tropical-gold data-[state=checked]:text-tropical-dark"
+          className="mt-0.5 h-5 w-5 rounded-md border-brand/60 data-[state=checked]:bg-brand data-[state=checked]:text-primary-foreground"
         />
-        <Label htmlFor="loyalty-consent" className="text-xs font-normal leading-relaxed text-tropical-cream/70">
+        <Label htmlFor="loyalty-consent" className="text-xs font-normal leading-relaxed text-foreground/70">
           Согласна на обработку имени и телефона для карты гостя согласно{" "}
-          <Link to="/privacy" className="text-tropical-gold underline underline-offset-2">
+          <Link to="/privacy" className="text-brand underline underline-offset-2">
             политике конфиденциальности
           </Link>
         </Label>
@@ -283,7 +283,7 @@ const LoyaltyCard = () => {
     return (
       <Shell>
         <header className="animate-rise-in text-center">
-          <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-tropical-gold">
+          <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-brand">
             {stamped ? card.name : "Ваша карта гостя"}
           </p>
           <h1 className="mt-2 text-2xl font-medium tracking-tight">{headline}</h1>
@@ -298,8 +298,8 @@ const LoyaltyCard = () => {
         />
 
         {result?.status === "cooldown" && (
-          <p className="mx-auto mt-5 inline-flex animate-rise-in items-center gap-2 rounded-full border border-tropical-gold/25 bg-tropical-green/50 px-4 py-2 text-sm text-tropical-cream/80 backdrop-blur-md">
-            <Check className="h-4 w-4 text-tropical-gold" />
+          <p className="mx-auto mt-5 inline-flex animate-rise-in items-center gap-2 rounded-full border border-brand/25 bg-secondary/70 px-4 py-2 text-sm text-foreground/80 backdrop-blur-md">
+            <Check className="h-4 w-4 text-brand" />
             Сегодняшний визит уже отмечен
           </p>
         )}
@@ -307,11 +307,11 @@ const LoyaltyCard = () => {
         {rewardActive && (
           <section
             aria-live="polite"
-            className="relative mt-6 animate-rise-in overflow-hidden rounded-3xl bg-gradient-to-br from-tropical-gold-light to-tropical-gold p-6 text-center text-tropical-dark shadow-[0_20px_50px_-18px_hsl(var(--tropical-gold)/0.8)]"
+            className="relative mt-6 animate-rise-in overflow-hidden rounded-3xl bg-gradient-to-br from-apricot via-peach to-brand p-6 text-center text-primary-foreground shadow-[0_20px_50px_-18px_hsl(var(--brand)/0.8)]"
           >
             <div
               aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sheen bg-gradient-to-r from-transparent via-tropical-cream/60 to-transparent"
+              className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-sheen bg-gradient-to-r from-transparent via-cream/60 to-transparent"
             />
             <p className="relative text-[0.7rem] font-semibold uppercase tracking-[0.3em]">Ваш подарок сегодня</p>
             <p className="relative mt-1 text-7xl font-semibold leading-none tracking-tighter">−{progress.discount}%</p>
@@ -322,27 +322,27 @@ const LoyaltyCard = () => {
           </section>
         )}
 
-        <section className="mt-6 animate-rise-in rounded-3xl border border-tropical-gold/15 bg-tropical-green/40 p-5 backdrop-blur-xl [animation-delay:240ms]">
+        <section className="mt-6 animate-rise-in rounded-3xl border border-brand/15 bg-card/80 p-5 backdrop-blur-xl [animation-delay:240ms]">
           <div className="flex items-baseline justify-between gap-3">
-            <p className="text-sm text-tropical-cream/70">
+            <p className="text-sm text-foreground/70">
               {progress.position === STAMPS_PER_ROUND ? "Круг пройден" : "До подарка"}
             </p>
-            <p className="text-sm tabular-nums text-tropical-cream/50">
+            <p className="text-sm tabular-nums text-muted-foreground">
               {shownStamps} / {STAMPS_PER_ROUND}
             </p>
           </div>
           <p className="mt-1 text-lg font-medium leading-snug">
             {progress.nextRewardIn === 1 ? "Следующий визит" : `Ещё ${progress.nextRewardIn} ${visitsWord(progress.nextRewardIn)}`}
             {" — и скидка "}
-            <span className="text-tropical-gold">{progress.nextDiscount}%</span>
+            <span className="text-brand">{progress.nextDiscount}%</span>
           </p>
-          <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-tropical-cream/10">
+          <div className="mt-4 h-1.5 overflow-hidden rounded-full bg-secondary">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-tropical-gold to-tropical-gold-light transition-[width] duration-700 ease-out"
+              className="h-full rounded-full bg-gradient-to-r from-brand to-peach transition-[width] duration-700 ease-out"
               style={{ width: `${(shownStamps / STAMPS_PER_ROUND) * 100}%` }}
             />
           </div>
-          <p className="mt-4 text-xs leading-relaxed text-tropical-cream/50">
+          <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
             Каждый 5-й визит — скидка 10%, каждый 10-й — 20%. При следующем визите просто приложите телефон к метке на
             стойке администратора.
           </p>
@@ -355,11 +355,11 @@ const LoyaltyCard = () => {
   return (
     <Shell>
       <header className="animate-rise-in text-center">
-        <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-tropical-gold">Карта гостя</p>
+        <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-brand">Карта гостя</p>
         <h1 className="mt-2 text-2xl font-medium tracking-tight">
           {needsRegistration ? "Ваша карта почти готова" : "Подарки за каждый визит"}
         </h1>
-        <p className="mx-auto mt-2 max-w-[16rem] text-sm text-tropical-cream/60">Каждый 5-й визит — скидка 10%, каждый 10-й — 20%</p>
+        <p className="mx-auto mt-2 max-w-[16rem] text-sm text-muted-foreground">Каждый 5-й визит — скидка 10%, каждый 10-й — 20%</p>
       </header>
 
       <StampCard
@@ -369,8 +369,8 @@ const LoyaltyCard = () => {
       />
 
       {loading && (
-        <p className="mt-8 flex items-center justify-center gap-2 text-sm text-tropical-cream/70">
-          <Loader2 className="h-4 w-4 animate-spin text-tropical-gold" />
+        <p className="mt-8 flex items-center justify-center gap-2 text-sm text-foreground/70">
+          <Loader2 className="h-4 w-4 animate-spin text-brand" />
           Открываем вашу карту…
         </p>
       )}
@@ -384,8 +384,8 @@ const LoyaltyCard = () => {
       )}
 
       {!loading && failed && (
-        <div className="mt-8 animate-rise-in rounded-3xl border border-tropical-gold/20 bg-tropical-green/40 p-5 text-center backdrop-blur-xl">
-          <p className="text-sm text-tropical-cream/80">Не получилось связаться со студией. Проверьте интернет и попробуйте ещё раз.</p>
+        <div className="mt-8 animate-rise-in rounded-3xl border border-brand/20 bg-card/80 p-5 text-center backdrop-blur-xl">
+          <p className="text-sm text-foreground/80">Не получилось связаться со студией. Проверьте интернет и попробуйте ещё раз.</p>
           <button
             type="button"
             onClick={() => (register.isError ? register.mutate(register.variables) : station ? scan.refetch() : stored.refetch())}
@@ -398,8 +398,8 @@ const LoyaltyCard = () => {
       )}
 
       {!loading && !failed && result?.status === "invalid_station" && (
-        <div className="mt-8 animate-rise-in rounded-3xl border border-tropical-gold/20 bg-tropical-green/40 p-5 text-center backdrop-blur-xl">
-          <p className="text-sm text-tropical-cream/80">
+        <div className="mt-8 animate-rise-in rounded-3xl border border-brand/20 bg-card/80 p-5 text-center backdrop-blur-xl">
+          <p className="text-sm text-foreground/80">
             Этот код больше не действует. Попросите администратора показать актуальный — визит отметим за секунду.
           </p>
           {device && (
@@ -411,11 +411,11 @@ const LoyaltyCard = () => {
       )}
 
       {!loading && !failed && !station && !card && (
-        <div className="mt-8 animate-rise-in rounded-3xl border border-tropical-gold/20 bg-tropical-green/40 p-5 text-center backdrop-blur-xl [animation-delay:150ms]">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-tropical-gold/15 text-tropical-gold">
+        <div className="mt-8 animate-rise-in rounded-3xl border border-brand/20 bg-card/80 p-5 text-center backdrop-blur-xl [animation-delay:150ms]">
+          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand/15 text-brand">
             <Nfc className="h-6 w-6" />
           </span>
-          <p className="mt-4 text-sm leading-relaxed text-tropical-cream/80">
+          <p className="mt-4 text-sm leading-relaxed text-foreground/80">
             Приложите телефон к метке KOGTI на стойке администратора или наведите камеру на QR-код — карта откроется сама.
           </p>
         </div>

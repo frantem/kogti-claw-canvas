@@ -19,7 +19,7 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground rounded-xl",
         link: "text-primary underline-offset-4 hover:underline",
         modern: "btn-modern",
-        card: "modern-card px-6 py-4 text-tropical-cream hover:text-tropical-dark"
+        card: "modern-card px-6 py-4 text-foreground hover:text-brand-dark"
       },
       size: {
         default: "h-12 px-6 py-3",

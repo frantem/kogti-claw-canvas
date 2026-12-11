@@ -189,15 +189,15 @@ export function HeroManagement() {
   return (
     <div className="space-y-6">
       <div className="flex justify-between items-center">
-        <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+        <h2 className="text-3xl font-bold bg-gradient-to-r from-brand to-rosegold bg-clip-text text-transparent">
           Управление главным блоком
         </h2>
       </div>
 
       {/* SEO Settings */}
       <Card className="shadow-lg border-primary/20">
-        <CardHeader className="bg-gradient-to-r from-green-50 to-emerald-50 dark:from-green-900/20 dark:to-emerald-900/20">
-          <CardTitle className="text-xl text-green-600">SEO настройки</CardTitle>
+        <CardHeader className="bg-gradient-to-r from-rosegold-light/40 to-apricot/30">
+          <CardTitle className="text-xl text-brand-dark">SEO настройки</CardTitle>
           <CardDescription>Настройте мета-теги для улучшения поисковой оптимизации</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 pt-6">
@@ -234,7 +234,7 @@ export function HeroManagement() {
 
       {/* Hero Settings */}
       <Card className="shadow-lg border-primary/20">
-        <CardHeader className="bg-gradient-to-r from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20">
+        <CardHeader className="bg-gradient-to-r from-cream to-secondary/70">
           <CardTitle className="text-xl text-primary">Настройки героя</CardTitle>
           <CardDescription>Измените заголовки и фоновое изображение главного блока</CardDescription>
         </CardHeader>
@@ -289,8 +289,8 @@ export function HeroManagement() {
 
       {/* Booking Card Settings */}
       <Card className="shadow-lg border-primary/20">
-        <CardHeader className="bg-gradient-to-r from-orange-50 to-red-50 dark:from-orange-900/20 dark:to-red-900/20">
-          <CardTitle className="text-xl text-orange-600">Настройки карточки записи</CardTitle>
+        <CardHeader className="bg-gradient-to-r from-peach/25 to-rosegold-light/35">
+          <CardTitle className="text-xl text-brand-dark">Настройки карточки записи</CardTitle>
           <CardDescription>Управляйте информацией в карточке записи</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6 pt-6">
@@ -403,7 +403,7 @@ export function HeroManagement() {
         <Button 
           onClick={saveSettings} 
           disabled={saving}
-          className="flex items-center gap-2 bg-gradient-to-r from-purple-600 to-blue-600 hover:from-purple-700 hover:to-blue-700"
+          className="flex items-center gap-2 bg-gradient-to-r from-brand to-rosegold hover:from-brand-dark hover:to-brand"
         >
           <Save className="h-4 w-4" />
           {saving ? 'Сохранение...' : 'Сохранить все изменения'}

@@ -26,23 +26,23 @@ const ServicesSection = () => {
   const currentServices = activeTab === 'manicure' ? manicureServices : pedicureServices;
   
   return (
-    <section id="services" className="relative min-h-screen bg-gray-100 py-20">
+    <section id="services" className="relative min-h-screen bg-warm py-20">
       {/* Content */}
       <div className="relative z-10 px-6 w-full max-w-6xl mx-auto">
         {/* SEO optimized title */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
+          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-8">
             Услуги маникюра и педикюра в Витебске
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-muted-foreground max-w-2xl mx-auto">
             Профессиональные услуги nail-сервиса в студии красоты KOGTI: маникюр, педикюр, наращивание ногтей и дизайн в Витебске
           </p>
         </div>
 
         {/* Toggle Switch */}
-        <div className="relative mb-12 bg-white rounded-2xl p-1.5 border border-gray-200 max-w-md mx-auto">
+        <div className="relative mb-12 bg-cream rounded-2xl p-1.5 border border-rosegold-light/60 max-w-md mx-auto">
           <div 
-            className={`absolute top-1.5 h-[calc(100%-12px)] w-[calc(50%-6px)] bg-tropical-gold rounded-xl transition-all duration-300 ease-out ${
+            className={`absolute top-1.5 h-[calc(100%-12px)] w-[calc(50%-6px)] bg-brand rounded-xl transition-all duration-300 ease-out ${
               activeTab === 'manicure' ? 'left-1.5' : 'left-[calc(50%+1.5px)]'
             }`}
           />
@@ -51,8 +51,8 @@ const ServicesSection = () => {
               onClick={() => setActiveTab('manicure')}
               className={`flex-1 py-3 px-4 text-center font-medium rounded-xl transition-all duration-300 ${
                 activeTab === 'manicure' 
-                  ? 'text-black' 
-                  : 'text-black hover:text-gray-600'
+                  ? 'text-primary-foreground'
+                  : 'text-foreground hover:text-brand-dark'
               }`}
             >
               Маникюр
@@ -61,8 +61,8 @@ const ServicesSection = () => {
               onClick={() => setActiveTab('pedicure')}
               className={`flex-1 py-3 px-4 text-center font-medium rounded-xl transition-all duration-300 ${
                 activeTab === 'pedicure' 
-                  ? 'text-black' 
-                  : 'text-black hover:text-gray-600'
+                  ? 'text-primary-foreground'
+                  : 'text-foreground hover:text-brand-dark'
               }`}
             >
               Педикюр
@@ -76,7 +76,7 @@ const ServicesSection = () => {
             <DikidiButton
               key={`${activeTab}-${index}`}
               widgetId={service.widget}
-              className="block whitespace-normal text-left overflow-hidden hover:shadow-xl transition-all duration-200 cursor-pointer group border-4 border-white/20 rounded-3xl p-0 h-auto"
+              className="block whitespace-normal text-left overflow-hidden hover:shadow-xl transition-all duration-200 cursor-pointer group border-4 border-cream/50 rounded-3xl p-0 h-auto"
               variant="secondary"
             >
               <div className="aspect-square relative overflow-hidden w-full">
@@ -88,9 +88,9 @@ const ServicesSection = () => {
                   eager={index < 4}
                   fetchPriority={index < 4 ? 'high' : 'auto'}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent group-hover:from-black/90 transition-all duration-300" />
+                <div className="absolute inset-0 bg-gradient-to-t from-scrim/80 via-scrim/20 to-transparent group-hover:from-scrim/90 transition-all duration-300" />
                 <div className="absolute bottom-0 left-0 right-0 p-3">
-                  <h3 className="text-xs md:text-sm font-medium text-white leading-snug break-words whitespace-normal group-hover:text-tropical-gold transition-colors duration-300">
+                  <h3 className="text-xs md:text-sm font-medium text-on-image leading-snug break-words whitespace-normal group-hover:text-apricot transition-colors duration-300">
                     {service.name}
                   </h3>
                 </div>

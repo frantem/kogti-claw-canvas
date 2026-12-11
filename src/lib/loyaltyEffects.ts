@@ -1,6 +1,6 @@
 import confetti from "canvas-confetti";
 
-const GOLD = ["#f9d949", "#fbe68a", "#fff6cf", "#e8b923", "#ffffff"];
+const BRAND_COLORS = ["#D97861", "#E39A73", "#E8B088", "#D9A6A8", "#F6EFE6"];
 
 /** Short "stamp" thud with a soft chime. Silent when the browser blocks audio. */
 export function playStampSound(celebrate: boolean) {
@@ -41,7 +41,7 @@ export function vibrate(celebrate: boolean) {
 }
 
 export function celebrate(big: boolean) {
-  const base = { colors: GOLD, disableForReducedMotion: true, zIndex: 60, scalar: 0.9 };
+  const base = { colors: BRAND_COLORS, disableForReducedMotion: true, zIndex: 60, scalar: 0.9 };
   confetti({ ...base, particleCount: big ? 140 : 90, spread: 80, startVelocity: 42, origin: { y: 0.55 } });
   window.setTimeout(() => {
     confetti({ ...base, particleCount: big ? 70 : 40, angle: 60, spread: 60, origin: { x: 0, y: 0.7 } });

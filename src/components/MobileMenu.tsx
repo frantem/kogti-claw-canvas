@@ -26,21 +26,21 @@ const MobileMenu = () => {
       {/* Hamburger Button */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed top-4 right-4 z-[60] w-12 h-12 rounded-xl bg-black/40 backdrop-blur-md border border-white/10 flex flex-col items-center justify-center gap-[5px] transition-all duration-300"
+        className="fixed top-4 right-4 z-[60] w-12 h-12 rounded-xl bg-cream/90 backdrop-blur-md border border-rosegold-light/70 shadow-soft flex flex-col items-center justify-center gap-[5px] transition-all duration-300"
         aria-label={isOpen ? "Закрыть меню" : "Открыть меню"}
       >
         <span
-          className={`block w-5 h-[2px] bg-white rounded-full transition-all duration-300 origin-center ${
+          className={`block w-5 h-[2px] bg-brand rounded-full transition-all duration-300 origin-center ${
             isOpen ? "rotate-45 translate-y-[7px]" : ""
           }`}
         />
         <span
-          className={`block w-5 h-[2px] bg-white rounded-full transition-all duration-300 ${
+          className={`block w-5 h-[2px] bg-brand rounded-full transition-all duration-300 ${
             isOpen ? "opacity-0 scale-x-0" : ""
           }`}
         />
         <span
-          className={`block w-5 h-[2px] bg-white rounded-full transition-all duration-300 origin-center ${
+          className={`block w-5 h-[2px] bg-brand rounded-full transition-all duration-300 origin-center ${
             isOpen ? "-rotate-45 -translate-y-[7px]" : ""
           }`}
         />
@@ -48,7 +48,7 @@ const MobileMenu = () => {
 
       {/* Overlay */}
       <div
-        className={`fixed inset-0 z-[55] bg-black/90 backdrop-blur-xl transition-all duration-300 ${
+        className={`fixed inset-0 z-[55] bg-cream/95 backdrop-blur-xl transition-all duration-300 ${
           isOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >
@@ -59,7 +59,7 @@ const MobileMenu = () => {
               to={item.to}
               onClick={() => setIsOpen(false)}
               tabIndex={isOpen ? 0 : -1}
-              className={`text-xl font-medium text-white/80 hover:text-tropical-gold py-3 px-8 rounded-xl transition-all duration-300 ${
+              className={`text-xl font-medium text-foreground/80 hover:text-brand hover:bg-rosegold-light/15 py-3 px-8 rounded-xl transition-all duration-300 ${
                 isOpen
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-4"
