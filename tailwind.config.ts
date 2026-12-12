@@ -75,6 +75,7 @@ export default {
 					DEFAULT: 'hsl(var(--rosegold))',
 					light: 'hsl(var(--rosegold-light))'
 				},
+				gold: 'hsl(var(--gold))',
 				cream: 'hsl(var(--cream))',
 				warm: 'hsl(var(--warm))',
 				'on-image': 'hsl(var(--on-image))',
@@ -112,22 +113,46 @@ export default {
 					}
 				},
 				'stamp-in': {
-					'0%': { transform: 'scale(2.6) rotate(-18deg)', opacity: '0' },
-					'55%': { transform: 'scale(0.88) rotate(var(--stamp-tilt, 0deg))', opacity: '1' },
-					'75%': { transform: 'scale(1.08) rotate(var(--stamp-tilt, 0deg))' },
-					'100%': { transform: 'scale(1) rotate(var(--stamp-tilt, 0deg))', opacity: '1' }
+					'0%': { transform: 'translateY(-26px) scale(2.5) rotate(calc(var(--stamp-tilt, 0deg) + var(--stamp-swing, -18deg)))', opacity: '0' },
+					'40%': { transform: 'translateY(0) scale(0.8) rotate(var(--stamp-tilt, 0deg))', opacity: '1' },
+					'60%': { transform: 'translateY(0) scale(1.14) rotate(var(--stamp-tilt, 0deg))' },
+					'80%': { transform: 'translateY(0) scale(0.96) rotate(var(--stamp-tilt, 0deg))' },
+					'100%': { transform: 'translateY(0) scale(1) rotate(var(--stamp-tilt, 0deg))', opacity: '1' }
 				},
 				'stamp-ring': {
-					'0%': { transform: 'scale(0.6)', opacity: '0.9' },
-					'100%': { transform: 'scale(2.6)', opacity: '0' }
+					'0%': { transform: 'scale(0.7)', opacity: '0.9' },
+					'100%': { transform: 'scale(2.5)', opacity: '0' }
+				},
+				'stamp-glow': {
+					'0%': { transform: 'scale(0.6)', opacity: '0' },
+					'35%': { transform: 'scale(1.5)', opacity: '0.95' },
+					'100%': { transform: 'scale(1.05)', opacity: '0.5' }
 				},
 				'stamp-spark': {
-					'0%': { transform: 'rotate(var(--spark-angle)) translateY(-6px) scale(1)', opacity: '1' },
-					'100%': { transform: 'rotate(var(--spark-angle)) translateY(-44px) scale(0)', opacity: '0' }
+					'0%': { transform: 'rotate(var(--spark-angle)) translateY(-8px) scale(0.3)', opacity: '0' },
+					'25%': { transform: 'rotate(var(--spark-angle)) translateY(calc(var(--spark-distance, 44px) * -0.55)) scale(1.2)', opacity: '1' },
+					'100%': { transform: 'rotate(var(--spark-angle)) translateY(calc(var(--spark-distance, 44px) * -1)) scale(0)', opacity: '0' }
 				},
-				'card-thud': {
+				'card-pop': {
 					'0%, 100%': { transform: 'translateY(0) scale(1)' },
-					'35%': { transform: 'translateY(3px) scale(0.985)' }
+					'25%': { transform: 'translateY(4px) scale(0.975)' },
+					'60%': { transform: 'translateY(-2px) scale(1.025)' }
+				},
+				'card-glow': {
+					'0%, 100%': { opacity: '0' },
+					'35%': { opacity: '0.75' }
+				},
+				'card-flash': {
+					'0%': { transform: 'translateX(-130%) skewX(-18deg)', opacity: '1' },
+					'100%': { transform: 'translateX(330%) skewX(-18deg)', opacity: '0' }
+				},
+				'slot-shimmer': {
+					'0%, 100%': { transform: 'scale(1)' },
+					'45%': { transform: 'scale(1.14)' }
+				},
+				'slot-glint': {
+					'0%, 100%': { opacity: '0' },
+					'45%': { opacity: '1' }
 				},
 				'sheen': {
 					'0%': { transform: 'translateX(-130%) skewX(-18deg)' },
@@ -149,10 +174,15 @@ export default {
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
 				'accordion-up': 'accordion-up 0.2s ease-out',
-				'stamp-in': 'stamp-in 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2) both',
-				'stamp-ring': 'stamp-ring 0.8s ease-out 0.25s both',
-				'stamp-spark': 'stamp-spark 0.7s ease-out 0.28s both',
-				'card-thud': 'card-thud 0.35s ease-out 0.28s',
+				'stamp-in': 'stamp-in 0.75s cubic-bezier(0.3, 0, 0.3, 1) both',
+				'stamp-ring': 'stamp-ring 0.8s ease-out 0.3s both',
+				'stamp-glow': 'stamp-glow 1.3s ease-out 0.3s both',
+				'stamp-spark': 'stamp-spark 0.75s ease-out both',
+				'card-pop': 'card-pop 0.6s cubic-bezier(0.3, 0, 0.3, 1) 0.3s',
+				'card-glow': 'card-glow 1.3s ease-out 0.3s both',
+				'card-flash': 'card-flash 0.9s ease-out 0.4s both',
+				'slot-shimmer': 'slot-shimmer 0.6s ease-in-out both',
+				'slot-glint': 'slot-glint 0.6s ease-in-out both',
 				'sheen': 'sheen 5.5s ease-in-out infinite',
 				'rise-in': 'rise-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both',
 				'glow-pulse': 'glow-pulse 2.4s ease-in-out infinite',

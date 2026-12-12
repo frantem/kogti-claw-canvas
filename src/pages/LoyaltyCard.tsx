@@ -1,4 +1,4 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Helmet } from "react-helmet";
 import { Link, useSearchParams } from "react-router-dom";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -10,13 +10,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import {
   DEVICE_KEY,
+  SEEN_KEY,
   STAMPS_PER_ROUND,
   isRewardActive,
   loyaltyProgress,
   normalizePhone,
   visitsWord,
 } from "@/lib/loyalty";
-import { celebrate, playStampSound, vibrate } from "@/lib/loyaltyEffects";
+import { playStampEffects } from "@/lib/loyaltyEffects";
 
 interface CardData {
   name: string;
@@ -47,6 +48,22 @@ const writeDevice = (token: string | null) => {
     else localStorage.removeItem(DEVICE_KEY);
   } catch {
     // private mode: the card still works for this visit
+  }
+};
+
+const readSeen = () => {
+  try {
+    const value = Number(localStorage.getItem(SEEN_KEY));
+    return Number.isInteger(value) && value > 0 ? value : null;
+  } catch {
+    return null;
+  }
+};
+const writeSeen = (total: number) => {
+  try {
+    localStorage.setItem(SEEN_KEY, String(total));
+  } catch {
+    // private mode: only the celebration of visits added by the administrator is lost
   }
 };
 
@@ -187,7 +204,10 @@ const LoyaltyCard = () => {
   const [params, setParams] = useSearchParams();
   const [station, setStation] = useState(() => params.get("s"));
   const [device, setDevice] = useState(readDevice);
-  const [revealed, setRevealed] = useState(false);
+  const [seen] = useState(readSeen);
+  /** Visits already drawn on the card; null until the first card is settled. */
+  const [revealedTotal, setRevealedTotal] = useState<number | null>(null);
+  const [burst, setBurst] = useState<{ total: number; slot: number } | null>(null);
   const callCheckIn = async (registration?: Registration) => {
     const { data, error } = await supabase.rpc("loyalty_check_in", {
       p_station: station ?? "",
@@ -219,6 +239,8 @@ const LoyaltyCard = () => {
       if (error) throw error;
       return data as unknown as { status: "ok" | "unknown"; card?: CardData };
     },
+    // An open card notices a visit the administrator has just added.
+    refetchInterval: 10_000,
   });
 
   const result = station ? (register.data ?? scan.data) : undefined;
@@ -253,28 +275,45 @@ const LoyaltyCard = () => {
   const stamped = result?.status === "stamped";
   const progress = loyaltyProgress(card?.total_visits ?? 0);
 
+  const total = card?.total_visits ?? null;
+  // A stamp is waiting to land: this scan added it, or the count grew since this phone last showed the card.
+  const hasNewStamp =
+    total !== null && (revealedTotal !== null ? total > revealedTotal : stamped || (seen !== null && total > seen));
+
   // The stamp lands a moment after the card appears.
   useEffect(() => {
-    if (!stamped) return;
-    const timer = window.setTimeout(() => {
-      setRevealed(true);
-      vibrate(progress.discount > 0);
-      playStampSound(progress.discount > 0);
-      if (progress.discount > 0) window.setTimeout(() => celebrate(progress.discount === 20), 350);
-    }, 750);
+    if (total === null) return;
+    if (!hasNewStamp) {
+      setRevealedTotal(total);
+      writeSeen(total);
+      return;
+    }
+    const timer = window.setTimeout(
+      () => {
+        setRevealedTotal(total);
+        setBurst({ total, slot: loyaltyProgress(total).position });
+        writeSeen(total);
+      },
+      revealedTotal === null ? 750 : 200,
+    );
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stamped]);
+  }, [total, hasNewStamp]);
+
+  const discount = progress.discount;
+  const onImpact = useCallback((slot: HTMLElement | null) => playStampEffects(slot, discount), [discount]);
 
   const loading = station ? scan.isLoading : !!device && stored.isLoading;
   const failed = station ? scan.isError || register.isError : stored.isError;
   const needsRegistration = result?.status === "need_registration" || result?.status === "invalid_input";
 
   if (card) {
-    const settled = !stamped || revealed;
+    const settled = !hasNewStamp;
+    const fresh = burst?.total === card.total_visits ? burst : null;
+    const justStamped = stamped || !!fresh;
     const shownStamps = settled ? progress.position : progress.position - 1;
     const rewardActive = settled && isRewardActive(card.total_visits, card.last_visit_at);
-    const headline = stamped
+    const headline = justStamped
       ? result?.is_new
         ? "Добро пожаловать в KOGTI"
         : "Визит отмечен"
@@ -284,7 +323,7 @@ const LoyaltyCard = () => {
       <Shell>
         <header className="animate-rise-in text-center">
           <p className="text-[0.7rem] font-medium uppercase tracking-[0.3em] text-brand">
-            {stamped ? card.name : "Ваша карта гостя"}
+            {justStamped ? card.name : "Ваша карта гостя"}
           </p>
           <h1 className="mt-2 text-2xl font-medium tracking-tight">{headline}</h1>
         </header>
@@ -292,7 +331,9 @@ const LoyaltyCard = () => {
         <StampCard
           name={card.name}
           stamps={shownStamps}
-          fresh={stamped && revealed ? progress.position : null}
+          fresh={fresh?.slot ?? null}
+          burstKey={fresh?.total}
+          onImpact={onImpact}
           round={progress.round}
           className="mt-7 animate-rise-in [animation-delay:120ms]"
         />

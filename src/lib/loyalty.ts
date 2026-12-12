@@ -57,3 +57,5 @@ const plural = (n: number, one: string, few: string, many: string) => {
 export const visitsWord = (n: number) => plural(n, "визит", "визита", "визитов");
 
 export const DEVICE_KEY = "kogti_card_device";
+/** How many visits this phone has already shown, so a visit added by the administrator is celebrated too. */
+export const SEEN_KEY = "kogti_card_seen";
